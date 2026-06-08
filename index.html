@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class IX A Manager Cloud (2026-27)</title>
+    
+    <!-- PWA Meta Tags for App Conversion -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ClassIX Manager">
+    <meta name="theme-color" content="#0C447C">
+
+    <!-- Manifest Link for App Installation -->
+    <link rel="manifest" href="data:application/json;base64,ewogICAgIm5hbWUiOiAiQ2xhc3MgSVggQSBNYW5hZ2VyIENsb3VkIiwKICAgICJzaG9ydF9uYW1lIjogIkNsYXNzSVggTWdyIiwKICAgICJzdGFydF91cmwiOiAiLiIsCiAgICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAgICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwQzQ0N0MiLAogICAgInRoZW1lX2NvbG9yIjogIiMwQzQ0N0MiLAogICAgImljb25zIjogWwogICAgICAgIHsKICAgICAgICAgICAgInNyYyI6ICJodHRwczovL2Nkbi1pY29ucy1wbmcuZmxhdGljb24uY29tLzUxMi8zNTg5LzM1ODkwOTMucG5nIiwKICAgICAgICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAgICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICAgICAgfQogICAgXQp9">
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        :root { 
+            --color-background-primary: #ffffff; 
+            --color-background-secondary: #f4f7f6; 
+            --color-border-tertiary: #eee; 
+            --color-border-secondary: #ccc; 
+            --color-text-primary: #333; 
+            --color-text-secondary: #666; 
+            --color-text-tertiary: #aaa; 
+            --border-radius-lg: 12px; 
+        }
+        body { font-family: 'Syne', sans-serif; background: #e0e0e0; padding: 10px; margin: 0; }
+        .app-shell { max-width: 450px; margin: auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .hero { background: #0C447C; padding: 20px; color: white; }
+        
+        .date-container { background: #f4f7f6; padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .date-container label { font-size: 13px; font-weight: bold; color: #0C447C; }
+        .date-input { padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: bold; color: #333; outline: none; background: white; width: 55%; box-sizing: border-box; }
+
+        .report-toggle { display: flex; background: #eee; margin: 10px 15px; border-radius: 6px; padding: 2px; }
+        .report-toggle button { flex: 1; border: none; padding: 8px; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 5px; background: transparent; color: #555; }
+        .report-toggle button.active { background: #fff; color: #0C447C; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        .srow { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }
+        .sinfo { flex: 1; margin-left: 10px; }
+        .ph-link { color: #185FA5; text-decoration: none; font-weight: bold; font-size: 12px; }
+        .mbtn { padding: 6px 14px; border-radius: 20px; border: 2px solid transparent; cursor: pointer; font-size: 11px; font-weight: bold; transition: all 0.2s; opacity: 0.4; }
+        
+        .mbtn.P { background: #E1F5EE; color: #085041; border-color: #085041; opacity: 1; }
+        .mbtn.A { background: #FCEBEB; color: #791F1F; border-color: #791F1F; opacity: 1; }
+        .mbtn.neutral { background: #f0f0f0; color: #555; }
+        
+        .fee-checkbox { width: 22px; height: 22px; cursor: pointer; accent-color: #0C447C; }
+
+        .m-table { width: 92%; margin: 10px auto; border-collapse: collapse; font-size: 12px; }
+        .m-table th, .m-table td { border: 1px solid #eee; padding: 8px; text-align: left; }
+        .m-table th { background: #0C447C; color: white; }
+        .text-absent { color: #cc3333; font-weight: bold; }
+        .text-present { color: #333333; font-weight: bold; }
+
+        .hidden { display: none; }
+        .tabs { display: flex; border-bottom: 1px solid #eee; background: #fafafa; overflow-x: auto; white-space: nowrap; }
+        .tab { flex: 1; padding: 12px 8px; text-align: center; font-size: 11px; font-weight: bold; color: #888; cursor: pointer; transition: all 0.2s; min-width: 80px; }
+        .tab.active { color: #0C447C; border-bottom: 3px solid #0C447C; background: #fff; }
+        
+        .save-btn, .print-btn, .add-btn { width: 90%; margin: 10px auto; padding: 12px; color: white; border: none; border-radius: 8px; display: block; font-weight: bold; cursor: pointer; font-size: 14px; text-align: center; font-family: 'Syne', sans-serif; }
+        .save-btn { background: #0C447C; }
+        .print-btn { background: #2b2b2b; }
+        .add-btn { background: #208B5D; width: 100%; margin-top: 5px; }
+        
+        .input-form { background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee; margin-bottom: 20px; }
+        .input-form label { display: block; font-size: 12px; font-weight: bold; color: #555; margin-bottom: 5px; }
+        .input-form select, .input-form input { width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-family: 'Syne', sans-serif; }
+        
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        .photo-card { background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; }
+        .photo-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+        .photo-card .pname { padding: 8px; font-size: 12px; font-weight: bold; color: #333; background: #f9f9f9; border-top: 1px solid #eee; }
+
+        .action-icons { display: flex; gap: 12px; align-items: center; }
+        .edit-ico { color: #0C447C; cursor: pointer; font-size: 18px; }
+        .delete-ico { color: #cc3333; cursor: pointer; font-size: 18px; }
+
+        #hidden_iframe { display: none !important; width: 0; height: 0; border: none; }
+
+        @media print {
+            body { background: white; color: black; padding: 0; margin: 0; }
+            .app-shell { max-width: 100%; box-shadow: none; border-radius: 0; }
+            .hero { background: transparent !important; color: black !important; padding: 10px 0; border-bottom: 2px solid black; }
+            .hero h2 { margin: 0; font-size: 24px; color: black !important; }
+            .hero p { color: black !important; font-weight: bold; }
+            .date-container { background: transparent !important; border: none; padding: 10px 0; font-size: 16px; color: black !important; }
+            .date-input { border: none; font-size: 16px; padding: 0; background: transparent; color: black !important; font-weight: bold; -webkit-appearance: none; appearance: none; }
+            .tabs, .save-btn, .print-btn, .input-form, #tab-photos, #tab-students, .ph-link, .mbtn.neutral, .action-icons, .report-toggle { display: none !important; }
+            #tab-att, #tab-fees { display: block !important; }
+            .srow { border-bottom: 1px solid #000; padding: 8px 0; color: black !important; }
+            .mbtn { border: none !important; background: transparent !important; font-size: 14px !important; font-weight: bold !important; opacity: 1 !important; display: none; }
+            .mbtn.P { display: inline-block !important; color: black !important; }
+            .mbtn.A { display: inline-block !important; color: #ff0000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .fee-checkbox { display: none !important; }
+            .fee-print-status::after { content: "✔"; color: #000; font-weight: bold; font-size: 16px; }
+            .fee-unpaid::after { content: " "; }
+            .m-table { width: 100%; border: 1px solid #000; margin-top: 15px; }
+            .m-table th { background: #f0f0f0 !important; color: black !important; border: 1px solid #000; font-weight: bold; }
+            .m-table td { border: 1px solid #000; color: black !important; padding: 8px; }
+            .text-present { color: black !important; font-weight: normal; }
+            .text-absent { color: #ff0000 !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <div class="hero">
+        <h2>Class IX A Manager Cloud</h2>
+        <p style="font-size: 12px; opacity: 0.8;">EVHSS NEDUVATHOOR | 2026-27</p>
+    </div>
+
+    <div class="tabs">
+        <div id="tab-btn-att" class="tab active" onclick="switchTab('att')">Attendance</div>
+        <div id="tab-btn-fees" class="tab" onclick="switchTab('fees')">Fees Register</div>
+        <div id="tab-btn-photos" class="tab" onclick="switchTab('photos')">Photos</div>
+        <div id="tab-btn-students" class="tab" onclick="switchTab('students')">Students Info</div>
+    </div>
+
+    <div id="tab-att">
+        <div class="report-toggle">
+            <button id="btn-mode-daily" class="active" onclick="setReportMode('daily')">Daily Attendance</button>
+            <button id="btn-mode-monthly" onclick="setReportMode('monthly')">Monthly Report</button>
+        </div>
+
+        <div id="container-daily-date" class="date-container">
+            <label for="attendance-date"><i class="ti ti-calendar"></i> Select Date:</label>
+            <input type="date" id="attendance-date" class="date-input" onchange="loadAttendanceForDate()">
+        </div>
+
+        <div id="container-monthly-date" class="date-container hidden">
+            <label for="report-month"><i class="ti ti-calendar-stats"></i> Select Month:</label>
+            <select id="report-month" class="date-input" onchange="renderMonthlyReport()">
+                <option value="2026-06">June 2026</option>
+                <option value="2026-07">July 2026</option>
+                <option value="2026-08">August 2026</option>
+                <option value="2026-09">September 2026</option>
+                <option value="2026-10">October 2026</option>
+                <option value="2026-11">November 2026</option>
+                <option value="2026-12">December 2026</option>
+                <option value="2027-01">January 2027</option>
+                <option value="2027-02">February 2027</option>
+                <option value="2027-03">March 2027</option>
+            </select>
+        </div>
+
+        <div id="student-list"></div>
+        <div id="monthly-report-table" class="hidden"></div>
+
+        <button id="btn-save-att" class="save-btn" onclick="saveAttendance()"><i class="ti ti-cloud-upload"></i> Save to Cloud Sheet</button>
+        <button class="print-btn" onclick="window.print()"><i class="ti ti-printer"></i> Print Report / PDF</button>
+    </div>
+
+    <div id="tab-fees" class="hidden">
+        <div class="date-container" style="background: #fff4e6;">
+            <label for="fee-type-input"><i class="ti ti-wallet"></i> Fee Type:</label>
+            <input type="text" id="fee-type-input" class="date-input" placeholder="e.g. PTA Fund" oninput="saveFeeTypeOnly()">
+        </div>
+        <div id="fees-student-list"></div>
+        <button class="save-btn" style="background: #e67e22;" onclick="saveFeesData()"><i class="ti ti-cloud-upload"></i> Sync Fees to Cloud</button>
+        <button class="print-btn" onclick="window.print()"><i class="ti ti-printer"></i> Print Fee Report</button>
+    </div>
+
+    <div id="tab-photos" class="hidden" style="padding: 15px;">
+        <div class="input-form">
+            <label for="student-select">Select Student Name</label>
+            <select id="student-select"></select>
+            <label for="photo-input">Choose Photo</label>
+            <input type="file" id="photo-input" accept="image/*">
+            <button class="save-btn" style="width:100%; margin:10px 0 0 0;" onclick="addPhoto()">Add Photo</button>
+        </div>
+        <div class="gallery" id="photo-gallery"></div>
+    </div>
+
+    <div id="tab-students" class="hidden" style="padding: 15px;">
+        <div class="input-form">
+            <h4 id="form-title" style="margin: 0 0 10px 0; color: #0C447C;">Add New Student Details</h4>
+            <input type="hidden" id="edit-index" value="">
+            
+            <label>Admission Number</label><input type="text" id="new-adm">
+            <label>Student Name</label><input type="text" id="new-name">
+            <label>Gender</label>
+            <select id="new-gender">
+                <option value="M">Boy</option>
+                <option value="F">Girl</option>
+            </select>
+            <label>Phone Number</label><input type="tel" id="new-phone">
+            <label>Category</label><input type="text" id="new-cat">
+            
+            <button id="form-submit-btn" class="add-btn" onclick="submitStudentForm()">Add Student</button>
+            <button id="cancel-edit-btn" class="print-btn" style="width:100%; display:none; margin: 8px 0 0 0;" onclick="clearStudentForm()">Cancel</button>
+        </div>
+        <div id="directory-list"></div>
+    </div>
+</div>
+
+<form id="cloud_submit_form" method="POST" target="hidden_iframe">
+    <input type="hidden" name="action" id="form_action">
+    <input type="hidden" name="date" id="form_date">
+    <input type="hidden" name="time" id="form_time">
+    <input type="hidden" name="feeType" id="form_feeType">
+    <input type="hidden" name="records" id="form_records">
+</form>
+<iframe name="hidden_iframe" id="hidden_iframe"></iframe>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqfL63gqX8pI2uH9M8M2U7bMcoG763m5b_x_y-71vB/exec";
+
+    const defaultStudents = [
+        {sno:1, adm:'11256', name:'Abhijay A R', g:'M', ph:'9495957743', cat:'OBC'},
+        {sno:2, adm:'11268', name:'Adhish S N', g:'M', ph:'9495037037', cat:'General'},
+        {sno:3, adm:'11258', name:'Adithyan V S', g:'M', ph:'9961553037', cat:'SC'},
+        {sno:4, adm:'11223', name:'Adwaith C A', g:'M', ph:'9961025640', cat:'SC'},
+        {sno:5, adm:'11218', name:'Adwaith D', g:'M', ph:'9746310921', cat:'OBC'},
+        {sno:6, adm:'11262', name:'Amal Gireesh', g:'M', ph:'7558857932', cat:'General'},
+        {sno:7, adm:'10778', name:'Ambadi R', g:'M', ph:'9605371836', cat:'OEC'},
+        {sno:8, adm:'10860', name:'Anandu S', g:'M', ph:'8136948428', cat:'SC'},
+        {sno:9, adm:'11214', name:'Aswaroodan U', g:'M', ph:'9645179671', cat:'OBC'},
+        {sno:10, adm:'10799', name:'Bhuvanesh R Nair', g:'M', ph:'9778486366', cat:'General'},
+        {sno:11, adm:'10871', name:'Karthik S', g:'M', ph:'7736674158', cat:'OBC'},
+        {sno:12, adm:'11261', name:'Madhav Nidhin', g:'M', ph:'9895371779', cat:'OBC'},
+        {sno:13, adm:'11230', name:'Nandhakishore', g:'M', ph:'8593031517', cat:'OBC'},
+        {sno:14, adm:'10805', name:'Nandhu S', g:'M', ph:'9605309139', cat:'SC'},
+        {sno:15, adm:'11195', name:'Rahul R', g:'M', ph:'9778556347', cat:'OBC'},
+        {sno:16, adm:'11300', name:'Rohith R', g:'M', ph:'9995444145', cat:'OBC'},
+        {sno:17, adm:'10889', name:'Sanjai S', g:'M', ph:'8078429530', cat:'OBC'},
+        {sno:18, adm:'10766', name:'Sarandev S', g:'M', ph:'9207431123', cat:'OBC'},
+        {sno:19, adm:'11225', name:'Vignesh S', g:'M', ph:'9188219035', cat:'SC'},
+        {sno:20, adm:'11224', name:'Vinayak S', g:'M', ph:'9188219035', cat:'SC'},
+        {sno:21, adm:'10761', name:'Vishnu V', g:'M', ph:'8281268073', cat:'OBC'},
+        {sno:22, adm:'11219', name:'Anupriya P', g:'F', ph:'9747855841', cat:'SC'},
+        {sno:23, adm:'11193', name:'Dayanitha J Nair', g:'F', ph:'9061908572', cat:'General'},
+        {sno:24, adm:'11216', name:'Manya M', g:'F', ph:'9746204429', cat:'SC'},
+        {sno:25, adm:'11263', name:'Priya Vinod J', g:'F', ph:'8129082742', cat:'SC'},
+        {sno:26, adm:'11212', name:'Sreebala S', g:'F', ph:'7902323472', cat:'OBC'},
+        {sno:27, adm:'11012', name:'Sruthi S', g:'F', ph:'9847256165', cat:'SC'},
+        {sno:28, adm:'10756', name:'Vaiga M', g:'F', ph:'8113075155', cat:'OBC'}
+    ];
+
+    let baseStudents = JSON.parse(localStorage.getItem('ix_a_master_students')) || defaultStudents;
+    let SD = [];
+    let attendanceHistory = JSON.parse(localStorage.getItem('ix_a_attendance_history')) || {};
+    let feesStatusData = JSON.parse(localStorage.getItem('ix_a_fees_status')) || {};
+    let savedPhotos = JSON.parse(localStorage.getItem('ix_a_saved_photos')) || [];
+    let activeFeeType = localStorage.getItem('ix_a_active_fee_type') || "";
+    let currentMode = 'daily';
+
+    function setTodayDate() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        document.getElementById('attendance-date').value = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('report-month').value = "2026-06";
+        document.getElementById('fee-type-input').value = activeFeeType;
+    }
+
+    function switchTab(n) { 
+        document.getElementById('tab-att').classList.toggle('hidden', n !== 'att'); 
+        document.getElementById('tab-fees').classList.toggle('hidden', n !== 'fees'); 
+        document.getElementById('tab-photos').classList.toggle('hidden', n !== 'photos'); 
+        document.getElementById('tab-students').classList.toggle('hidden', n !== 'students'); 
+        document.getElementById('tab-btn-att').classList.toggle('active', n === 'att');
+        document.getElementById('tab-btn-fees').classList.toggle('active', n === 'fees');
+        document.getElementById('tab-btn-photos').classList.toggle('active', n === 'photos');
+        document.getElementById('tab-btn-students').classList.toggle('active', n === 'students');
+    }
+
+    function setReportMode(mode) {
+        currentMode = mode;
+        document.getElementById('btn-mode-daily').classList.toggle('active', mode === 'daily');
+        document.getElementById('btn-mode-monthly').classList.toggle('active', mode === 'monthly');
+        document.getElementById('container-daily-date').classList.toggle('hidden', mode !== 'daily');
+        document.getElementById('container-monthly-date').classList.toggle('hidden', mode !== 'monthly');
+        document.getElementById('student-list').classList.toggle('hidden', mode !== 'daily');
+        document.getElementById('monthly-report-table').classList.toggle('hidden', mode !== 'monthly');
+        document.getElementById('btn-save-att').classList.toggle('hidden', mode !== 'daily');
+        if(mode === 'daily') { loadAttendanceForDate(); } else { renderMonthlyReport(); }
+    }
+
+    function loadAttendanceForDate() {
+        const selectedDate = document.getElementById('attendance-date').value;
+        if (attendanceHistory[selectedDate]) {
+            SD = attendanceHistory[selectedDate];
+            SD = SD.map(s => {
+                const masterMatch = baseStudents.find(bs => bs.adm === s.adm);
+                return masterMatch ? { ...s, name: masterMatch.name, ph: masterMatch.ph, cat: masterMatch.cat, g: masterMatch.g } : s;
+            });
+        } else {
+            SD = baseStudents.map(s => ({ ...s, status: 'P', savedTime: '' }));
+        }
+        SD.sort((a, b) => a.sno - b.sno);
+        renderList();
+    }
+
+    function renderMonthlyReport() {
+        const selectedMonth = document.getElementById('report-month').value;
+        const reportTableDiv = document.getElementById('monthly-report-table');
+        let monthDates = Object.keys(attendanceHistory).filter(date => date.startsWith(selectedMonth));
+        if (monthDates.length === 0) {
+            reportTableDiv.innerHTML = `<p style="padding:20px; text-align:center; color:#cc3333; font-weight:bold;">No records found for this month!</p>`;
+            return;
+        }
+        let tableHtml = `<table class="m-table"><thead><tr><th>No</th><th>Name</th><th>Present</th><th>Absent</th></tr></thead><tbody>`;
+        baseStudents.forEach(bs => {
+            let p = 0, a = 0;
+            monthDates.forEach(date => {
+                let rec = attendanceHistory[date].find(s => s.adm === bs.adm);
+                if (rec) { if (rec.status === 'P') p++; else a++; }
+            });
+            tableHtml += `<tr><td>${bs.sno}</td><td><b>${bs.name}</b></td><td>${p}</td><td ${a > 0 ? 'class="text-absent"':''}>${a}</td></tr>`;
+        });
+        tableHtml += `</tbody></table>`;
+        reportTableDiv.innerHTML = tableHtml;
+    }
+
+    function renderList() {
+        const list = document.getElementById('student-list');
+        const select = document.getElementById('student-select');
+        const directory = document.getElementById('directory-list');
+        const feesList = document.getElementById('fees-student-list');
+        list.innerHTML = ''; directory.innerHTML = ''; feesList.innerHTML = '';
+        select.innerHTML = '<option value="">-- Select Student --</option>'; 
+
+        SD.forEach((s, index) => {
+            const row = document.createElement('div'); row.className = 'srow';
+            const pClass = s.status === 'P' ? 'mbtn P' : 'mbtn neutral';
+            const aClass = s.status === 'A' ? 'mbtn A' : 'mbtn neutral';
+            row.innerHTML = `
+                <div style="font-size: 12px; color:#888; width:20px;">${s.sno}</div>
+                <div class="sinfo"><b>${s.name}</b><br><a href="tel:${s.ph}" class="ph-link"><i class="ti ti-phone"></i> ${s.ph}</a></div>
+                <div><button class="${pClass}" onclick="toggleAttendance(${index}, 'P')">P</button><button class="${aClass}" onclick="toggleAttendance(${index}, 'A')">A</button></div>`;
+            list.appendChild(row);
+
+            const feeRow = document.createElement('div'); feeRow.className = 'srow';
+            let isPaid = feesStatusData[s.adm] ? true : false;
+            feeRow.innerHTML = `
+                <div style="font-size: 12px; color:#888; width:20px;">${s.sno}</div>
+                <div class="sinfo"><b>${s.name}</b><br><small>Adm: ${s.adm}</small></div>
+                <div class="${isPaid ? 'fee-print-status':'fee-unpaid'}"><input type="checkbox" class="fee-checkbox" ${isPaid?'checked':''} onchange="toggleFeeStatus('${s.adm}', this)"></div>`;
+            feesList.appendChild(feeRow);
+
+            select.appendChild(new Option(`${s.sno}. ${s.name}`, s.name));
+        });
+
+        baseStudents.forEach((s, index) => {
+            const row = document.createElement('div'); row.className = 'srow';
+            row.innerHTML = `<div class="sinfo"><b>${s.name} (${s.g})</b><br><small>Adm: ${s.adm} | Cat: ${s.cat} | Ph: ${s.ph}</small></div><div class="action-icons"><i class="ti ti-edit edit-ico" onclick="editStudent(${index})"></i><i class="ti ti-trash delete-ico" onclick="deleteStudent(${index})"></i></div>`;
+            directory.appendChild(row);
+        });
+
+        const gallery = document.getElementById('photo-gallery');
+        gallery.innerHTML = '';
+        savedPhotos.forEach(p => {
+            const card = document.createElement('div'); card.className = 'photo-card';
+            card.innerHTML = `<img src="${p.src}"><div class="pname">${p.name}</div>`;
+            gallery.appendChild(card);
+        });
+    }
+
+    function toggleFeeStatus(adm, cb) { if(cb.checked) feesStatusData[adm] = true; else delete feesStatusData[adm]; }
+    function saveFeeTypeOnly() { activeFeeType = document.getElementById('fee-type-input').value; localStorage.setItem('ix_a_active_fee_type', activeFeeType); }
+    function toggleAttendance(index, status) { SD[index].status = status; renderList(); }
+
+    function saveAttendance() {
+        const selectedDate = document.getElementById('attendance-date').value;
+        const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        SD.forEach(s => { s.savedTime = currentTime; });
+        attendanceHistory[selectedDate] = SD;
+        localStorage.setItem('ix_a_attendance_history', JSON.stringify(attendanceHistory));
+
+        const form = document.getElementById('cloud_submit_form');
+        form.action = SCRIPT_URL;
+        document.getElementById('form_action').value = "saveAttendance";
+        document.getElementById('form_date').value = selectedDate;
+        document.getElementById('form_time').value = currentTime;
+        document.getElementById('form_records').value = JSON.stringify(SD);
+
+        form.submit();
+        alert(`Successfully uploaded to Google Sheet for ${selectedDate}!`);
+    }
+
+    function saveFeesData() {
+        saveFeeTypeOnly();
+        localStorage.setItem('ix_a_fees_status', JSON.stringify(feesStatusData));
+
+        let paidStudentsList = [];
+        baseStudents.forEach(s => {
+            if (feesStatusData[s.adm]) {
+                paidStudentsList.push({ adm: s.adm, name: s.name });
+            }
+        });
+
+        const form = document.getElementById('cloud_submit_form');
+        form.action = SCRIPT_URL;
+        document.getElementById('form_action').value = "saveFees";
+        document.getElementById('form_feeType').value = activeFeeType;
+        document.getElementById('form_records').value = JSON.stringify(paidStudentsList);
+
+        form.submit();
+        alert("Fees Register synced with Google Sheet successfully!");
+    }
+
+    function submitStudentForm() {
+        const editIdx = document.getElementById('edit-index').value;
+        const adm = document.getElementById('new-adm').value.trim();
+        const name = document.getElementById('new-name').value.trim();
+        const gender = document.getElementById('new-gender').value;
+        const phone = document.getElementById('new-phone').value.trim();
+        const cat = document.getElementById('new-cat').value.trim();
+
+        if (!adm || !name || !phone || !cat) { alert("Please fill all fields!"); return; }
+
+        if (editIdx !== "") {
+            const index = parseInt(editIdx);
+            baseStudents[index].adm = adm; baseStudents[index].name = name;
+            baseStudents[index].g = gender; baseStudents[index].ph = phone; baseStudents[index].cat = cat;
+            alert("Details updated!");
+        } else {
+            const nextSno = baseStudents.length > 0 ? Math.max(...baseStudents.map(s => s.sno)) + 1 : 1;
+            baseStudents.push({ sno: nextSno, adm: adm, name: name, g: gender, ph: phone, cat: cat });
+            alert("Student added!");
+        }
+        localStorage.setItem('ix_a_master_students', JSON.stringify(baseStudents));
+        clearStudentForm(); loadAttendanceForDate();
+    }
+
+    function editStudent(index) {
+        const student = baseStudents[index];
+        document.getElementById('edit-index').value = index;
+        document.getElementById('new-adm').value = student.adm;
+        document.getElementById('new-name').value = student.name;
+        document.getElementById('new-gender').value = student.g;
+        document.getElementById('new-phone').value = student.ph;
+        document.getElementById('new-cat').value = student.cat;
+        document.getElementById('form-title').textContent = `Edit Details of ${student.name}`;
+        document.getElementById('form-submit-btn').textContent = "Update Details";
+        document.getElementById('cancel-edit-btn').style.display = "block";
+    }
+
+    function clearStudentForm() {
+        document.getElementById('edit-index').value = "";
+        document.getElementById('new-adm').value = ''; document.getElementById('new-name').value = '';
+        document.getElementById('new-phone').value = ''; document.getElementById('new-cat').value = '';
+        document.getElementById('form-title').textContent = "Add New Student Details";
+        document.getElementById('form-submit-btn').textContent = "Add Student";
+        document.getElementById('cancel-edit-btn').style.display = "none";
+    }
+
+    function deleteStudent(index) {
+        if (confirm(`Remove ${baseStudents[index].name}?`)) {
+            baseStudents.splice(index, 1);
+            baseStudents.forEach((s, idx) => { s.sno = idx + 1; });
+            localStorage.setItem('ix_a_master_students', JSON.stringify(baseStudents));
+            loadAttendanceForDate();
+        }
+    }
+
+    function addPhoto() {
+        const studentSelect = document.getElementById('student-select');
+        const photoInput = document.getElementById('photo-input');
+        if (studentSelect.value === "" || photoInput.files.length === 0) return alert("Select Name & Photo!");
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            savedPhotos.push({ name: studentSelect.value, src: e.target.result });
+            localStorage.setItem('ix_a_saved_photos', JSON.stringify(savedPhotos));
+            photoInput.value = ""; studentSelect.value = "";
+            renderList();
+        }
+        reader.readAsDataURL(photoInput.files[0]);
+    }
+
+    setTodayDate();
+    loadAttendanceForDate();
+
+    // Inline Service Worker for PWA Offline Functionality
+    if ('serviceWorker' in navigator) {
+        const swCode = `
+            const CACHE_NAME = 'class-ix-mgr-v1';
+            self.addEventListener('install', e => {
+                e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
+            });
+            self.addEventListener('fetch', e => {
+                e.respondWith(caches.match(e.request).then(res => res || fetch(e.request)));
+            });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(blob));
+    }
+</script>
+</body>
+</html>
